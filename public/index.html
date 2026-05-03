@@ -9,6 +9,11 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  html, body {
+  width: 100%;
+  overflow-x: hidden;
+  }
+
   :root {
     --bg: #0a0a0f;
     --surface: #111118;
@@ -50,6 +55,7 @@
     text-align: center;
     position: relative;
     overflow: hidden;
+    width: 100%;
   }
   .hero::before {
     content: '';
@@ -113,10 +119,15 @@
   .hero-chip span { color: var(--green); font-size: 10px; }
 
   /* ── Layout ── */
-  .container { max-width: 1300px; margin: 0 auto; padding: 0 1.5rem; }
+  .container {
+  width: 100%;
+  max-width: 1400px;   /* increase width */
+  margin: 0 auto;
+  padding: 0 2rem;     /* better spacing */
+  }
   .main-grid {
     display: grid;
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: minmax(280px, 340px) 1fr;
     gap: 1.5rem;
     padding: 1.5rem 0 3rem;
     align-items: start;
